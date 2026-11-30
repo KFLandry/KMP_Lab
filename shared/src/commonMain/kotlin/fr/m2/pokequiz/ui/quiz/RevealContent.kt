@@ -21,7 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -67,13 +68,13 @@ fun RevealContent(
             text = stringResource(Res.string.question_progress, index + 1, total),
             style = MaterialTheme.typography.titleMedium,
         )
-        Surface(color = feedbackColor, contentColor = Color.White, shape = MaterialTheme.shapes.medium) {
+        Surface(color = feedbackColor, contentColor = if (result.correct) Color.Black else Color.White, shape = MaterialTheme.shapes.medium) {
             Text(
                 text = stringResource(if (result.correct) Res.string.reveal_correct else Res.string.reveal_wrong),
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier
                     .padding(horizontal = 24.dp, vertical = 12.dp)
-                    .clearAndSetSemantics {},
+                    .semantics { heading(); liveRegion = LiveRegionMode.Polite },
             )
         }
         PokemonImage(
@@ -95,7 +96,7 @@ fun RevealContent(
         Text(
             text = pluralStringResource(Res.plurals.points_gained, result.points, result.points),
             style = MaterialTheme.typography.titleLarge,
-            color = feedbackColor,
+            color = MaterialTheme.colorScheme.onSurface,
         )
         if (result.hintUsed) {
             Text(stringResource(Res.string.reveal_hint_used), style = MaterialTheme.typography.bodyMedium)

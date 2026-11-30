@@ -1,7 +1,9 @@
 package fr.m2.pokequiz.ui.quiz
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import fr.m2.pokequiz.resources.mystery_pokemon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -120,6 +122,7 @@ fun QuestionContent(
                 grayscale = true,
                 modifier = Modifier.size(240.dp).testTag("quiz_image"),
                 silhouette = silhouette,
+                description = stringResource(Res.string.mystery_pokemon, pokemon.id, pokemon.types.joinToString()),
             )
             Text(
                 text = stringResource(Res.string.question_prompt),
@@ -128,7 +131,7 @@ fun QuestionContent(
             OutlinedTextField(
                 value = input,
                 onValueChange = onInputChange,
-                placeholder = { Text(stringResource(Res.string.answer_label)) },
+                label = { Text(stringResource(Res.string.answer_label)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.None,
@@ -144,17 +147,13 @@ fun QuestionContent(
                     text = stringResource(Res.string.hint_label, hint),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = stringResource(Res.string.hint_button),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier
-                        .clickable(enabled = hint == null, onClick = onHint)
-                        .padding(4.dp)
-                        .testTag("quiz_hint"),
-                )
+                OutlinedButton(onClick = onHint, enabled = hint == null, modifier = Modifier.testTag("quiz_hint")) {
+                    Text(stringResource(Res.string.hint_button))
+                }
                 Button(
                     onClick = onSubmit,
                     enabled = canSubmit,

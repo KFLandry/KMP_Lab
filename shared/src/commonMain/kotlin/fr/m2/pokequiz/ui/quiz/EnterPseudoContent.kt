@@ -74,7 +74,7 @@ fun EnterPseudoContent(
             label = { Text(stringResource(Res.string.pseudo_label)) },
             singleLine = true,
             isError = error != null,
-            supportingText = null,
+            supportingText = error?.let { message -> { Text(message) } },
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Words,
                 autoCorrectEnabled = false,

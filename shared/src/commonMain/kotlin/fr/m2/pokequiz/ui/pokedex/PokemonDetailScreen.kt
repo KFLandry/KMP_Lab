@@ -1,6 +1,6 @@
 package fr.m2.pokequiz.ui.pokedex
 
-import androidx.compose.foundation.clickable
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,8 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -70,22 +69,13 @@ fun PokemonDetailScreen(
             pokemon.types.forEach { type -> TypeChip(type) }
         }
         Spacer(Modifier.height(8.dp))
-        Text(
-            text = stringResource(Res.string.back),
-            modifier = Modifier.clickable(onClick = onBack).padding(4.dp),
-        )
+        OutlinedButton(onClick = onBack) { Text(stringResource(Res.string.back)) }
     }
 }
 
 @Composable
 private fun TypeChip(type: String) {
-    AssistChip(
-        onClick = {},
-        label = { Text(type.replaceFirstChar { it.uppercase() }) },
-        colors = AssistChipDefaults.assistChipColors(
-            containerColor = typeColor(type),
-            labelColor = onTypeColor(type),
-        ),
-        border = null,
-    )
+    Surface(shape = MaterialTheme.shapes.small, color = typeColor(type), contentColor = onTypeColor(type)) {
+        Text(type.replaceFirstChar { it.uppercase() }, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+    }
 }

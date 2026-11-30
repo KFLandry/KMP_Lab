@@ -1,11 +1,10 @@
 package fr.m2.pokequizz
 
-import androidx.compose.foundation.clickable
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.unit.dp
+
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -98,10 +97,7 @@ fun App() {
                     title = { Text(stringResource(current.title)) },
                     navigationIcon = {
                         if (backStack.size > 1) {
-                            Text(
-                                text = "←",
-                                modifier = Modifier.size(20.dp).clickable { goBack() },
-                            )
+                            TextButton(onClick = goBack) { Text(stringResource(Res.string.back)) }
                         }
                     },
                 )

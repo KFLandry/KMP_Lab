@@ -1,6 +1,8 @@
-lockfile_version: '1'
-generated_at: '2026-11-22T19:22:47.234086+00:00'
-apm_version: 0.26.0
+lockfile_version: '4'
+generated_at: '2026-11-29T22:07:52.181655+00:00'
+apm_version: 0.39.1
+manifest_targets:
+- copilot
 dependencies:
 - repo_url: addyosmani/agent-skills
   name: test-driven-development
@@ -13,10 +15,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/test-driven-development
+  - .agents/skills/test-driven-development/LICENSE
   - .agents/skills/test-driven-development/SKILL.md
   deployed_file_hashes:
+    .agents/skills/test-driven-development/LICENSE: sha256:6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
     .agents/skills/test-driven-development/SKILL.md: sha256:24ff76db6227bd74075381f16a5830add333439968f23c3f73987fac2290fe2a
-  content_hash: sha256:c77933271bb4bd64ce499c65fe37664c05387f9f9c8c704f440ef96da75711b8
+  content_hash: sha256:1b40f51e6c6f411903bcdd7db7e6d029498574be0e303f2851951004a549e097
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
 - repo_url: android/skills
   name: android-cli
   host: github.com
@@ -28,10 +36,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/android-cli
+  - .agents/skills/android-cli/LICENSE.txt
   - .agents/skills/android-cli/SKILL.md
   deployed_file_hashes:
+    .agents/skills/android-cli/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
     .agents/skills/android-cli/SKILL.md: sha256:d53f24079877c8fc69b7a6115a77a76c8c7f40716ba089fd738c10514bf11d4c
-  content_hash: sha256:472ace699351ba7974e1438c2dd41b2a8ec2310907f958b4532b59a59655f87b
+  content_hash: sha256:3a1e19ad214c4ed0bd0ee4c7e5c5da06b19f1e729f99214c66c30007ab1d1b52
+  carried_licenses:
+  - path: LICENSE.txt
+    source: LICENSE.txt
+    hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
 - repo_url: salimramirez/agent-skills
   name: ddd-playbook
   host: github.com
@@ -43,17 +57,24 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/ddd-playbook
+  - .agents/skills/ddd-playbook/LICENSE
   - .agents/skills/ddd-playbook/SKILL.md
   - .agents/skills/ddd-playbook/references/modeling-process.md
   - .agents/skills/ddd-playbook/references/strategic-design.md
   - .agents/skills/ddd-playbook/references/tactical-patterns.md
   deployed_file_hashes:
+    .agents/skills/ddd-playbook/LICENSE: sha256:6a385d67333607e340cf0227dbe9e7d5cf54134349fd7f902a5d1bcbd0a9c8de
     .agents/skills/ddd-playbook/SKILL.md: sha256:e2365b13e9422053490716b1c309351cb1d3a13c7d841a26de1d392c2ea262ef
     .agents/skills/ddd-playbook/references/modeling-process.md: sha256:3ed3968ce96c1e9fe60cf1a2b01ecf7f4b0d485437fec828a3eb84fa18e933da
     .agents/skills/ddd-playbook/references/strategic-design.md: sha256:8aab8076804c47fbaca1f1f27dfb9ace594cae5b91b5b5b70b217337b5fa1f0a
     .agents/skills/ddd-playbook/references/tactical-patterns.md: sha256:fac96269bf37a31ec626f2bed8684787c4c1a956d75fe943fb7467287f813959
-  content_hash: sha256:96fdda56151379d13d7201d893fa77c4d685319aaf3848dd459911a3a2700df7
+  content_hash: sha256:b10155beef0a322b6ac9f10187e6ee8f68efb8a4969955d3faba397754f2d65e
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:6a385d67333607e340cf0227dbe9e7d5cf54134349fd7f902a5d1bcbd0a9c8de
 - repo_url: shinkev/kmp-skill-library
+  materialization_repo_url: ShinKev/kmp-skill-library
   name: kmp-testing
   host: github.com
   resolved_commit: b2b0e1ea49d272a688a9fe77f7bb263320b8ea40
@@ -64,11 +85,18 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/kmp-testing
+  - .agents/skills/kmp-testing/LICENSE
   - .agents/skills/kmp-testing/SKILL.md
   deployed_file_hashes:
+    .agents/skills/kmp-testing/LICENSE: sha256:7e062ade311949d20a4846ef9ab05f56ef9de29acb7424b539ca1b4302a9e062
     .agents/skills/kmp-testing/SKILL.md: sha256:882f87718dbe906f487bf6737192ec639f50a2cfa519426ec4376794e764ec16
-  content_hash: sha256:9322dbde0222350dd26d47f835d935b96fc75233093a780e1dc41799d66cfda5
+  content_hash: sha256:15a853e8ef2ec58cecd2c0a6ed5d78a65acd6de3fa43240b0ae422e3ce7c8681
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:7e062ade311949d20a4846ef9ab05f56ef9de29acb7424b539ca1b4302a9e062
 - repo_url: shinkev/kmp-skill-library
+  materialization_repo_url: ShinKev/kmp-skill-library
   name: compose-ui
   host: github.com
   resolved_commit: b2b0e1ea49d272a688a9fe77f7bb263320b8ea40
@@ -79,10 +107,16 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/compose-ui
+  - .agents/skills/compose-ui/LICENSE
   - .agents/skills/compose-ui/SKILL.md
   deployed_file_hashes:
+    .agents/skills/compose-ui/LICENSE: sha256:7e062ade311949d20a4846ef9ab05f56ef9de29acb7424b539ca1b4302a9e062
     .agents/skills/compose-ui/SKILL.md: sha256:6c281b624d91858a4ef634665f26e113283cc868f5874de9737fa4bcd05d81fb
-  content_hash: sha256:521a4523f95c8a8d2353f0f3eb480454a02ab49b0ada48370dca00159680935a
+  content_hash: sha256:c34b198f371c9d99dcb683f00100ece434cd69a3f488d0f13e6bccc2c6e39b78
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:7e062ade311949d20a4846ef9ab05f56ef9de29acb7424b539ca1b4302a9e062
 - repo_url: wondelai/skills
   name: clean-architecture
   host: github.com
@@ -94,6 +128,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .agents/skills/clean-architecture
+  - .agents/skills/clean-architecture/LICENSE
   - .agents/skills/clean-architecture/SKILL.md
   - .agents/skills/clean-architecture/references/adapters-frameworks.md
   - .agents/skills/clean-architecture/references/boundaries.md
@@ -102,6 +137,7 @@ dependencies:
   - .agents/skills/clean-architecture/references/entities-use-cases.md
   - .agents/skills/clean-architecture/references/solid-principles.md
   deployed_file_hashes:
+    .agents/skills/clean-architecture/LICENSE: sha256:87c3c90f9e673a76b8ca81049b8fe30996b910a7a80140c3ed57a2ee922d2579
     .agents/skills/clean-architecture/SKILL.md: sha256:fc9fe201ae040df80164bc7a407507882783e2c8cdbc0379a1fbdcf3719e4446
     .agents/skills/clean-architecture/references/adapters-frameworks.md: sha256:548cf58a878f29b3f6cd2b74f0e355a213c23cc757a0ad858f086ba77d9ec8e1
     .agents/skills/clean-architecture/references/boundaries.md: sha256:a5eb0efa34d4e42cc8b6f6ab0f23b08acfb3ad2efa94094a6548f2e129066805
@@ -109,7 +145,11 @@ dependencies:
     .agents/skills/clean-architecture/references/dependency-rule.md: sha256:6f95edd35d9934d7151e30ce1676e52d0a45d41daa97c4ebeb4e085b62ce2be9
     .agents/skills/clean-architecture/references/entities-use-cases.md: sha256:8304bd7c89284b711e8756d210580cae095df6e702abcdd35ae066ddde981ff0
     .agents/skills/clean-architecture/references/solid-principles.md: sha256:d39b63f6dbe89698ab18e1acf765cd8333db4beeb1e0afac01e9b945db57a2d2
-  content_hash: sha256:db875720fa0d5102f2b45f965e2b1020df2261cbbd20c678b6047cb39dd7ba5d
+  content_hash: sha256:c6b79607dee68832de7b3de79c434efe4875f76cbe133a6bdc93412dbfc577e9
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:87c3c90f9e673a76b8ca81049b8fe30996b910a7a80140c3ed57a2ee922d2579
 deployments:
 - kind: project-relative
   target: copilot
@@ -120,6 +160,15 @@ deployments:
   - android/skills/devtools/android-cli
   active_owner: android/skills/devtools/android-cli
   content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/android-cli/LICENSE.txt
+  runtime: null
+  scope: project
+  owners:
+  - android/skills/devtools/android-cli
+  active_owner: android/skills/devtools/android-cli
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
 - kind: project-relative
   target: copilot
   value: .agents/skills/android-cli/SKILL.md
@@ -138,6 +187,15 @@ deployments:
   - wondelai/skills/clean-architecture
   active_owner: wondelai/skills/clean-architecture
   content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/clean-architecture/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - wondelai/skills/clean-architecture
+  active_owner: wondelai/skills/clean-architecture
+  content_hash: sha256:87c3c90f9e673a76b8ca81049b8fe30996b910a7a80140c3ed57a2ee922d2579
 - kind: project-relative
   target: copilot
   value: .agents/skills/clean-architecture/SKILL.md
@@ -212,6 +270,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
+  value: .agents/skills/compose-ui/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - shinkev/kmp-skill-library/ui/compose-ui
+  active_owner: shinkev/kmp-skill-library/ui/compose-ui
+  content_hash: sha256:7e062ade311949d20a4846ef9ab05f56ef9de29acb7424b539ca1b4302a9e062
+- kind: project-relative
+  target: copilot
   value: .agents/skills/compose-ui/SKILL.md
   runtime: null
   scope: project
@@ -228,6 +295,15 @@ deployments:
   - salimramirez/agent-skills/skills/ddd-playbook
   active_owner: salimramirez/agent-skills/skills/ddd-playbook
   content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/ddd-playbook/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - salimramirez/agent-skills/skills/ddd-playbook
+  active_owner: salimramirez/agent-skills/skills/ddd-playbook
+  content_hash: sha256:6a385d67333607e340cf0227dbe9e7d5cf54134349fd7f902a5d1bcbd0a9c8de
 - kind: project-relative
   target: copilot
   value: .agents/skills/ddd-playbook/SKILL.md
@@ -275,6 +351,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
+  value: .agents/skills/kmp-testing/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - shinkev/kmp-skill-library/testing_and_automation/kmp-testing
+  active_owner: shinkev/kmp-skill-library/testing_and_automation/kmp-testing
+  content_hash: sha256:7e062ade311949d20a4846ef9ab05f56ef9de29acb7424b539ca1b4302a9e062
+- kind: project-relative
+  target: copilot
   value: .agents/skills/kmp-testing/SKILL.md
   runtime: null
   scope: project
@@ -291,6 +376,15 @@ deployments:
   - addyosmani/agent-skills/skills/test-driven-development
   active_owner: addyosmani/agent-skills/skills/test-driven-development
   content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/test-driven-development/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - addyosmani/agent-skills/skills/test-driven-development
+  active_owner: addyosmani/agent-skills/skills/test-driven-development
+  content_hash: sha256:6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7
 - kind: project-relative
   target: copilot
   value: .agents/skills/test-driven-development/SKILL.md

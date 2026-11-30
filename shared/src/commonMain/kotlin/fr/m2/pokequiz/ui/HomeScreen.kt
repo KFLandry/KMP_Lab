@@ -1,6 +1,10 @@
 package fr.m2.pokequiz.ui
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,9 +24,7 @@ import fr.m2.pokequiz.resources.home_question_count
 import fr.m2.pokequizz.domain.QUESTIONS_PER_GAME
 import fr.m2.pokequizz.domain.UserPrefsRepository.Companion.QUESTION_COUNT_OPTIONS
 import androidx.compose.material3.FilterChip
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.foundation.layout.requiredSize
+
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -52,7 +54,7 @@ fun HomeScreen(
     onQuestionCountChange: (Int) -> Unit = {},
 ) {
     Column(
-        modifier = modifier.fillMaxSize().padding(24.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -67,7 +69,7 @@ fun HomeScreen(
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             QUESTION_COUNT_OPTIONS.forEach { count ->
                 FilterChip(
                     selected = count == questionCount,
@@ -83,26 +85,20 @@ fun HomeScreen(
         Row(
             modifier = Modifier
                 .widthIn(min = 240.dp)
+                .toggleable(value = silhouette, role = Role.Switch, onValueChange = onSilhouetteChange)
+                .heightIn(min = 48.dp)
                 .testTag("home_silhouette"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-                Switch(
-                    checked = silhouette,
-                    onCheckedChange = onSilhouetteChange,
-                    modifier = Modifier.requiredSize(width = 26.dp, height = 16.dp),
-                )
-            }
+            Switch(checked = silhouette, onCheckedChange = null)
             Text(stringResource(Res.string.home_silhouette))
         }
         FilledTonalButton(onClick = onPokedex, modifier = Modifier.widthIn(min = 240.dp)) {
             Text(stringResource(Res.string.home_pokedex))
         }
-        Text(
-            text = stringResource(Res.string.home_leaderboard),
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.clickable(onClick = onLeaderboard).padding(2.dp),
-        )
+        TextButton(onClick = onLeaderboard) {
+            Text(stringResource(Res.string.home_leaderboard))
+        }
     }
 }

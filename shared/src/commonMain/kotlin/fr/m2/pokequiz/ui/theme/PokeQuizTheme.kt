@@ -28,8 +28,8 @@ private val LightColors = lightColorScheme(
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFDEE0FF),
     onSecondaryContainer = Color(0xFF00105C),
-    tertiary = Color(0xFFFFCB05),
-    onTertiary = Color(0xFF2B2100),
+    tertiary = Color(0xFF795C00),
+    onTertiary = Color(0xFFFFFFFF),
     tertiaryContainer = Color(0xFFFFE28A),
     onTertiaryContainer = Color(0xFF241A00),
     background = Color(0xFFFFFBFF),
@@ -37,7 +37,7 @@ private val LightColors = lightColorScheme(
     surface = Color(0xFFFFFBFF),
     onSurface = Color(0xFF201A1B),
     surfaceVariant = Color(0xFFF3DDDF),
-    onSurfaceVariant = Color(0xFFC9B8BA),
+    onSurfaceVariant = Color(0xFF605255),
     outline = Color(0xFF827477),
     error = Color(0xFFBA1A1A),
     onError = Color.White,
@@ -98,7 +98,7 @@ fun typeColor(type: String): Color = when (type) {
 }
 
 fun onTypeColor(type: String): Color =
-    if (typeColor(type).luminance() > 0.9f) Color.Black else Color.White
+    if (typeColor(type).luminance() > 0.17913f) Color.Black else Color.White
 
 @Composable
 private fun pokeQuizTypography(): Typography {

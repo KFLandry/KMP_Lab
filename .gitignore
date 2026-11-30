@@ -21,3 +21,7 @@ node_modules/
 # APM-generated dependencies and skills
 /apm_modules/
 /.agents/skills/
+
+
+# APM dependencies
+apm_modules/
